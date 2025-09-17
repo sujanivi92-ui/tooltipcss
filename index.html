@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure CSS Tooltip System</title>
+  <style>
+    :root {
+      --tooltip-bg: #333;
+      --tooltip-color: #fff;
+      --arrow-size: 8px;
+      --tooltip-padding: 8px 12px;
+      --tooltip-radius: 6px;
+      --font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: #f0f8ff;
+      padding: 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tooltip-wrapper {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tooltip {
+      position: relative;
+      cursor: pointer;
+      padding: 10px 20px;
+      background: skyblue;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+
+    .tooltip.icon {
+      font-size: 1.5rem;
+      background: transparent;
+    }
+
+    .tooltip.text {
+      background: transparent;
+      font-weight: bold;
+    }
+
+    .tooltip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + var(--arrow-size));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--tooltip-bg);
+      color: var(--tooltip-color);
+      padding: var(--tooltip-padding);
+      border-radius: var(--tooltip-radius);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 10;
+    }
+
+    .tooltip::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: var(--arrow-size) solid transparent;
+      border-top-color: var(--tooltip-bg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tooltip:hover::after,
+    .tooltip:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive overflow protection */
+    @media (max-width: 500px) {
+      .tooltip::after {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
+
+      .tooltip::before {
+        left: auto;
+        right: 10px;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tooltip-wrapper">
+    <button class="tooltip" data-tooltip="Submit your form">Submit</button>
+    <button class="tooltip" data-tooltip="Reset all fields">Reset</button>
+    <span class="tooltip icon" data-tooltip="Settings ⚙️">⚙️</span>
+    <span class="tooltip icon" data-tooltip="Search 🔍">🔍</span>
+    <span class="tooltip text" data-tooltip="Hover for help">Need Help?</span>
+  </div>
+</body>
+</html>
